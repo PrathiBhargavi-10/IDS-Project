@@ -3,7 +3,8 @@ name: Deploy IDS Frontend
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -34,6 +35,6 @@ jobs:
         with:
           path: frontend
 
-      - name: Deploy to GitHub Pages
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
