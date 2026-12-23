@@ -1,5 +1,5 @@
 
-name: Deploy IDS Frontend
+name: Deploy IDS Project to GitHub Pages
 
 on:
   push:
@@ -21,6 +21,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     runs-on: ubuntu-latest
 
     steps:
@@ -35,6 +36,6 @@ jobs:
         with:
           path: frontend
 
-      - name: Deploy
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
